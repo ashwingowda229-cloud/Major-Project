@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SUMO Network Definition for 4-Way Urban Intersection with Traffic Light J0 -->
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="200.00,200.00" convBoundary="0.00,0.00,400.00,400.00" origBoundary="-1000.00,-1000.00,1000.00,1000.00" projParameter="!"/>
+
+    <!-- Edges from boundary nodes to Central Junction J0 (200, 200) -->
+    <!-- North approach: N2J0 (length 200m) -->
+    <edge id="N2J0" from="node_N" to="J0" priority="2">
+        <lane id="N2J0_0" index="0" speed="13.89" length="200.00" shape="195.20,400.00 195.20,210.00"/>
+        <lane id="N2J0_1" index="1" speed="13.89" length="200.00" shape="198.40,400.00 198.40,210.00"/>
+    </edge>
+    <edge id="J02N" from="J0" to="node_N" priority="2">
+        <lane id="J02N_0" index="0" speed="13.89" length="200.00" shape="201.60,210.00 201.60,400.00"/>
+        <lane id="J02N_1" index="1" speed="13.89" length="200.00" shape="204.80,210.00 204.80,400.00"/>
+    </edge>
+
+    <!-- South approach: S2J0 (length 200m) -->
+    <edge id="S2J0" from="node_S" to="J0" priority="2">
+        <lane id="S2J0_0" index="0" speed="13.89" length="200.00" shape="204.80,0.00 204.80,190.00"/>
+        <lane id="S2J0_1" index="1" speed="13.89" length="200.00" shape="201.60,0.00 201.60,190.00"/>
+    </edge>
+    <edge id="J02S" from="J0" to="node_S" priority="2">
+        <lane id="J02S_0" index="0" speed="13.89" length="200.00" shape="198.40,190.00 198.40,0.00"/>
+        <lane id="J02S_1" index="1" speed="13.89" length="200.00" shape="195.20,190.00 195.20,0.00"/>
+    </edge>
+
+    <!-- East approach: E2J0 (length 200m) -->
+    <edge id="E2J0" from="node_E" to="J0" priority="2">
+        <lane id="E2J0_0" index="0" speed="13.89" length="200.00" shape="400.00,204.80 210.00,204.80"/>
+        <lane id="E2J0_1" index="1" speed="13.89" length="200.00" shape="400.00,201.60 210.00,201.60"/>
+    </edge>
+    <edge id="J02E" from="J0" to="node_E" priority="2">
+        <lane id="J02E_0" index="0" speed="13.89" length="200.00" shape="210.00,198.40 400.00,198.40"/>
+        <lane id="J02E_1" index="1" speed="13.89" length="200.00" shape="210.00,195.20 400.00,195.20"/>
+    </edge>
+
+    <!-- West approach: W2J0 (length 200m) -->
+    <edge id="W2J0" from="node_W" to="J0" priority="2">
+        <lane id="W2J0_0" index="0" speed="13.89" length="200.00" shape="0.00,195.20 190.00,195.20"/>
+        <lane id="W2J0_1" index="1" speed="13.89" length="200.00" shape="0.00,198.40 190.00,198.40"/>
+    </edge>
+    <edge id="J02W" from="J0" to="node_W" priority="2">
+        <lane id="J02W_0" index="0" speed="13.89" length="200.00" shape="190.00,201.60 0.00,201.60"/>
+        <lane id="J02W_1" index="1" speed="13.89" length="200.00" shape="190.00,204.80 0.00,204.80"/>
+    </edge>
+
+    <!-- Junction Nodes -->
+    <junction id="J0" type="traffic_light" x="200.00" y="200.00" incLanes="N2J0_0 N2J0_1 S2J0_0 S2J0_1 E2J0_0 E2J0_1 W2J0_0 W2J0_1" intLanes="" shape="193.60,210.00 206.40,210.00 210.00,206.40 210.00,193.60 206.40,190.00 193.60,190.00 190.00,193.60 190.00,206.40"/>
+    <junction id="node_N" type="dead_end" x="200.00" y="400.00" incLanes="J02N_0 J02N_1" intLanes="" shape="206.40,400.00 193.60,400.00"/>
+    <junction id="node_S" type="dead_end" x="200.00" y="0.00" incLanes="J02S_0 J02S_1" intLanes="" shape="193.60,0.00 206.40,0.00"/>
+    <junction id="node_E" type="dead_end" x="400.00" y="200.00" incLanes="J02E_0 J02E_1" intLanes="" shape="400.00,193.60 400.00,206.40"/>
+    <junction id="node_W" type="dead_end" x="0.00" y="200.00" incLanes="J02W_0 J02W_1" intLanes="" shape="0.00,206.40 0.00,193.60"/>
+
+    <!-- Traffic Light Logic for J0: 4-Phase System -->
+    <tlLogic id="J0" type="static" programID="0" offset="0">
+        <!-- Phase 1: North-South Green (Through + Right) -->
+        <phase duration="26" state="GGggrrrrGGggrrrr"/>
+        <phase duration="4"  state="yyyyrrrryyyyrrrr"/>
+        <!-- Phase 2: North-South Protected Left Turns -->
+        <phase duration="26" state="rrrrgggrrrrrgggr"/>
+        <phase duration="4"  state="rrrryyyrrrrryyyr"/>
+        <!-- Phase 3: East-West Green (Through + Right) -->
+        <phase duration="26" state="rrrrrrrrGGggrrrr"/>
+        <phase duration="4"  state="rrrrrrrryyyyrrrr"/>
+        <!-- Phase 4: East-West Protected Left Turns -->
+        <phase duration="26" state="rrrrrrrrrrrrgggr"/>
+        <phase duration="4"  state="rrrrrrrrrrrryyyr"/>
+    </tlLogic>
+</net>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SUMO Network Definition for Bengaluru 4-Way Urban Intersection J0 (Validated Connections & 4-Phase Signal Map) -->
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="200.00,200.00" convBoundary="0.00,0.00,400.00,400.00" origBoundary="-1000.00,-1000.00,1000.00,1000.00" projParameter="!"/>
+
+    <!-- North approach: N2J0 / J02N -->
+    <edge id="N2J0" from="node_N" to="J0" priority="2">
+        <lane id="N2J0_0" index="0" speed="13.89" length="200.00" shape="195.20,400.00 195.20,210.00"/>
+        <lane id="N2J0_1" index="1" speed="13.89" length="200.00" shape="198.40,400.00 198.40,210.00"/>
+    </edge>
+    <edge id="J02N" from="J0" to="node_N" priority="2">
+        <lane id="J02N_0" index="0" speed="13.89" length="200.00" shape="201.60,210.00 201.60,400.00"/>
+        <lane id="J02N_1" index="1" speed="13.89" length="200.00" shape="204.80,210.00 204.80,400.00"/>
+    </edge>
+
+    <!-- South approach: S2J0 / J02S -->
+    <edge id="S2J0" from="node_S" to="J0" priority="2">
+        <lane id="S2J0_0" index="0" speed="13.89" length="200.00" shape="204.80,0.00 204.80,190.00"/>
+        <lane id="S2J0_1" index="1" speed="13.89" length="200.00" shape="201.60,0.00 201.60,190.00"/>
+    </edge>
+    <edge id="J02S" from="J0" to="node_S" priority="2">
+        <lane id="J02S_0" index="0" speed="13.89" length="200.00" shape="198.40,190.00 198.40,0.00"/>
+        <lane id="J02S_1" index="1" speed="13.89" length="200.00" shape="195.20,190.00 195.20,0.00"/>
+    </edge>
+
+    <!-- East approach: E2J0 / J02E -->
+    <edge id="E2J0" from="node_E" to="J0" priority="2">
+        <lane id="E2J0_0" index="0" speed="13.89" length="200.00" shape="400.00,204.80 210.00,204.80"/>
+        <lane id="E2J0_1" index="1" speed="13.89" length="200.00" shape="400.00,201.60 210.00,201.60"/>
+    </edge>
+    <edge id="J02E" from="J0" to="node_E" priority="2">
+        <lane id="J02E_0" index="0" speed="13.89" length="200.00" shape="210.00,198.40 400.00,198.40"/>
+        <lane id="J02E_1" index="1" speed="13.89" length="200.00" shape="210.00,195.20 400.00,195.20"/>
+    </edge>
+
+    <!-- West approach: W2J0 / J02W -->
+    <edge id="W2J0" from="node_W" to="J0" priority="2">
+        <lane id="W2J0_0" index="0" speed="13.89" length="200.00" shape="0.00,195.20 190.00,195.20"/>
+        <lane id="W2J0_1" index="1" speed="13.89" length="200.00" shape="0.00,198.40 190.00,198.40"/>
+    </edge>
+    <edge id="J02W" from="J0" to="node_W" priority="2">
+        <lane id="J02W_0" index="0" speed="13.89" length="200.00" shape="190.00,201.60 0.00,201.60"/>
+        <lane id="J02W_1" index="1" speed="13.89" length="200.00" shape="190.00,204.80 0.00,204.80"/>
+    </edge>
+
+    <!-- Junction Nodes -->
+    <junction id="J0" type="traffic_light" x="200.00" y="200.00" incLanes="N2J0_0 N2J0_1 E2J0_0 E2J0_1 S2J0_0 S2J0_1 W2J0_0 W2J0_1" intLanes="" shape="193.60,210.00 206.40,210.00 210.00,206.40 210.00,193.60 206.40,190.00 193.60,190.00 190.00,193.60 190.00,206.40">
+        <request index="0"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="1"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="2"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="3"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="4"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="5"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="6"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="7"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="8"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="9"  response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="10" response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="11" response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="12" response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="13" response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="14" response="0000000000000000" foes="0000000000000000" cont="0"/>
+        <request index="15" response="0000000000000000" foes="0000000000000000" cont="0"/>
+    </junction>
+    <junction id="node_N" type="dead_end" x="200.00" y="400.00" incLanes="J02N_0 J02N_1" intLanes="" shape="206.40,400.00 193.60,400.00"/>
+    <junction id="node_S" type="dead_end" x="200.00" y="0.00" incLanes="J02S_0 J02S_1" intLanes="" shape="193.60,0.00 206.40,0.00"/>
+    <junction id="node_E" type="dead_end" x="400.00" y="200.00" incLanes="J02E_0 J02E_1" intLanes="" shape="400.00,193.60 400.00,206.40"/>
+    <junction id="node_W" type="dead_end" x="0.00" y="200.00" incLanes="J02W_0 J02W_1" intLanes="" shape="0.00,206.40 0.00,193.60"/>
+
+    <!-- Lane-to-Lane Connections mapped 1:1 with J0 signal linkIndex 0..15 -->
+    <!-- North (0..3) -->
+    <connection from="N2J0" to="J02W" fromLane="0" toLane="0" tl="J0" linkIndex="0" dir="r" state="M"/>
+    <connection from="N2J0" to="J02S" fromLane="0" toLane="0" tl="J0" linkIndex="1" dir="s" state="M"/>
+    <connection from="N2J0" to="J02S" fromLane="1" toLane="1" tl="J0" linkIndex="2" dir="s" state="M"/>
+    <connection from="N2J0" to="J02E" fromLane="1" toLane="1" tl="J0" linkIndex="3" dir="l" state="M"/>
+
+    <!-- East (4..7) -->
+    <connection from="E2J0" to="J02N" fromLane="0" toLane="0" tl="J0" linkIndex="4" dir="r" state="M"/>
+    <connection from="E2J0" to="J02W" fromLane="0" toLane="0" tl="J0" linkIndex="5" dir="s" state="M"/>
+    <connection from="E2J0" to="J02W" fromLane="1" toLane="1" tl="J0" linkIndex="6" dir="s" state="M"/>
+    <connection from="E2J0" to="J02S" fromLane="1" toLane="1" tl="J0" linkIndex="7" dir="l" state="M"/>
+
+    <!-- South (8..11) -->
+    <connection from="S2J0" to="J02E" fromLane="0" toLane="0" tl="J0" linkIndex="8"  dir="r" state="M"/>
+    <connection from="S2J0" to="J02N" fromLane="0" toLane="0" tl="J0" linkIndex="9"  dir="s" state="M"/>
+    <connection from="S2J0" to="J02N" fromLane="1" toLane="1" tl="J0" linkIndex="10" dir="s" state="M"/>
+    <connection from="S2J0" to="J02W" fromLane="1" toLane="1" tl="J0" linkIndex="11" dir="l" state="M"/>
+
+    <!-- West (12..15) -->
+    <connection from="W2J0" to="J02S" fromLane="0" toLane="0" tl="J0" linkIndex="12" dir="r" state="M"/>
+    <connection from="W2J0" to="J02E" fromLane="0" toLane="0" tl="J0" linkIndex="13" dir="s" state="M"/>
+    <connection from="W2J0" to="J02E" fromLane="1" toLane="1" tl="J0" linkIndex="14" dir="s" state="M"/>
+    <connection from="W2J0" to="J02N" fromLane="1" toLane="1" tl="J0" linkIndex="15" dir="l" state="M"/>
+
+    <!-- Conflict-Free 4-Phase Signal Logic for J0 (Total cycle = 120s) -->
+    <tlLogic id="J0" type="static" programID="0" offset="0">
+        <!-- Phase 1: North-South Through & Right (indices 0,1,2 & 8,9,10) -->
+        <phase duration="26" state="GGGrrrrrGGGrrrrr"/>
+        <phase duration="4"  state="yyyrrrrryyyrrrrr"/>
+        <!-- Phase 2: North-South Protected Left Turns (indices 3 & 11) -->
+        <phase duration="26" state="rrrGrrrrrrrGrrrr"/>
+        <phase duration="4"  state="rrryrrrrrrryrrrr"/>
+        <!-- Phase 3: East-West Through & Right (indices 4,5,6 & 12,13,14) -->
+        <phase duration="26" state="rrrrGGGrrrrrGGGr"/>
+        <phase duration="4"  state="rrrryyyrrrrryyyr"/>
+        <!-- Phase 4: East-West Protected Left Turns (indices 7 & 15) -->
+        <phase duration="26" state="rrrrrrrGrrrrrrrG"/>
+        <phase duration="4"  state="rrrrrrryrrrrrrry"/>
+    </tlLogic>
+</net>

@@ -1,0 +1,55 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Backend (FastAPI)",
+      "type": "shell",
+      "command": "python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Frontend (Vite Dev)",
+      "type": "shell",
+      "command": "npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Full Stack (Backend + Frontend)",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "Start Backend (FastAPI)",
+        "Start Frontend (Vite Dev)"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Backend Tests (Pytest)",
+      "type": "shell",
+      "command": "python -m pytest backend/tests/test_backend.py -v",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Frontend Production Bundle",
+      "type": "shell",
+      "command": "npm --prefix frontend run build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Cloudflare Quick Tunnel",
+      "type": "shell",
+      "command": "if (Test-Path 'C:\\Program Files (x86)\\cloudflared\\cloudflared.exe') { & 'C:\\Program Files (x86)\\cloudflared\\cloudflared.exe' tunnel --url http://127.0.0.1:5173 } else { cloudflared tunnel --url http://127.0.0.1:5173 }",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

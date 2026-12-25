@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SUMO Routes and Vehicle Demand for 4-Way Intersection -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="standard_car" accel="2.6" decel="4.5" sigma="0.5" length="4.5" minGap="2.5" maxSpeed="13.89"/>
+
+    <route id="route_N_to_S" edges="N2J0 J02S"/>
+    <route id="route_S_to_N" edges="S2J0 J02N"/>
+    <route id="route_N_to_E" edges="N2J0 J02E"/>
+    <route id="route_S_to_W" edges="S2J0 J02W"/>
+
+    <route id="route_E_to_W" edges="E2J0 J02W"/>
+    <route id="route_W_to_E" edges="W2J0 J02E"/>
+    <route id="route_E_to_S" edges="E2J0 J02S"/>
+    <route id="route_W_to_N" edges="W2J0 J02N"/>
+
+    <flow id="flow_NS_thru" type="standard_car" route="route_N_to_S" begin="0" end="3600" number="375"/>
+    <flow id="flow_SN_thru" type="standard_car" route="route_S_to_N" begin="0" end="3600" number="375"/>
+    <flow id="flow_NS_left" type="standard_car" route="route_N_to_E" begin="0" end="3600" number="120"/>
+    <flow id="flow_SN_left" type="standard_car" route="route_S_to_W" begin="0" end="3600" number="120"/>
+
+    <flow id="flow_EW_thru" type="standard_car" route="route_E_to_W" begin="0" end="3600" number="240"/>
+    <flow id="flow_WE_thru" type="standard_car" route="route_W_to_E" begin="0" end="3600" number="240"/>
+    <flow id="flow_EW_left" type="standard_car" route="route_E_to_S" begin="0" end="3600" number="90"/>
+    <flow id="flow_WE_left" type="standard_car" route="route_W_to_N" begin="0" end="3600" number="90"/>
+</routes>

@@ -1,0 +1,11 @@
+{
+  "city": "bengaluru",
+  "validated": false,
+  "status": "INSUFFICIENT_VERIFIED_LIVE_DATA",
+  "data_source": "SQLite traffic_observations (live non-demonstration)",
+  "verified_live_records_found": 0,
+  "minimum_required_records": 100,
+  "message": "Bengaluru local ML validation requires at least 100 chronological live (non-demonstration) observations; found 0. Local forecasting uses baseline time-of-day/weather heuristics labeled as unvalidated until real Bengaluru API history accumulates or a verified Bengaluru dataset is supplied. Existing UCI Metro models remain preserved separately as historical benchmarks only.",
+  "horizons": {},
+  "evaluated_at": "2026-12-08T14:26:18.503067+00:00"
+}

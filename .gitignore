@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Local Databases & Backups
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/backups/
+
+# ML model binaries (large files)
+ml/saved_models/*.joblib
+
+# Raw datasets
+ml/datasets/raw/
+
+# Frontend build output & dependencies
+frontend/dist/
+frontend/node_modules/
+
+# Environment variables & secrets (NEVER commit API keys)
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Pytest cache
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# SUMO outputs
+simulation/results/*.xml
+simulation/results/*.csv

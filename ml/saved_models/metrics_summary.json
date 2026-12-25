@@ -1,0 +1,1259 @@
+{
+  "metadata": {
+    "dataset": "UCI Metro Interstate Traffic Volume",
+    "total_records": 40551,
+    "train_records": 32440,
+    "test_records": 8111,
+    "feature_columns": [
+      "hour",
+      "day_of_week",
+      "month",
+      "is_weekend",
+      "is_peak_hour",
+      "is_holiday",
+      "hour_sin",
+      "hour_cos",
+      "day_sin",
+      "day_cos",
+      "month_sin",
+      "month_cos",
+      "traffic_lag_1",
+      "traffic_lag_2",
+      "traffic_lag_24",
+      "rolling_mean_3h",
+      "rolling_mean_6h",
+      "rolling_mean_24h",
+      "temp_celsius",
+      "rain_1h",
+      "snow_1h",
+      "clouds_all"
+    ],
+    "target": "traffic_volume",
+    "congestion_thresholds": {
+      "low_medium_q1": 2256.0,
+      "medium_high_q2": 4594.0
+    },
+    "categories": [
+      "Low Traffic",
+      "Medium Traffic",
+      "High Traffic"
+    ]
+  },
+  "regression_benchmarks": {
+    "Linear Regression": {
+      "mae": 370.87,
+      "rmse": 492.86,
+      "r2": 0.9374
+    },
+    "Random Forest Regressor": {
+      "mae": 146.98,
+      "rmse": 235.07,
+      "r2": 0.9858
+    },
+    "XGBoost Regressor": {
+      "mae": 151.69,
+      "rmse": 237.96,
+      "r2": 0.9854
+    }
+  },
+  "classification_benchmarks": {
+    "Random Forest Classifier": {
+      "accuracy": 0.9453,
+      "precision": 0.9451,
+      "recall": 0.9453,
+      "f1_score": 0.9452,
+      "confusion_matrix": [
+        [
+          2589,
+          62,
+          1
+        ],
+        [
+          76,
+          2471,
+          168
+        ],
+        [
+          0,
+          137,
+          2607
+        ]
+      ],
+      "classes": [
+        "Low Traffic",
+        "Medium Traffic",
+        "High Traffic"
+      ]
+    },
+    "XGBoost Classifier": {
+      "accuracy": 0.9448,
+      "precision": 0.9446,
+      "recall": 0.9448,
+      "f1_score": 0.9446,
+      "confusion_matrix": [
+        [
+          2590,
+          60,
+          2
+        ],
+        [
+          82,
+          2462,
+          171
+        ],
+        [
+          0,
+          133,
+          2611
+        ]
+      ],
+      "classes": [
+        "Low Traffic",
+        "Medium Traffic",
+        "High Traffic"
+      ]
+    }
+  },
+  "feature_importance_rf": [
+    {
+      "feature": "traffic_lag_1",
+      "importance": 0.7062
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 0.1768
+    },
+    {
+      "feature": "hour",
+      "importance": 0.0587
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 0.0193
+    },
+    {
+      "feature": "traffic_lag_2",
+      "importance": 0.0089
+    },
+    {
+      "feature": "day_sin",
+      "importance": 0.0049
+    },
+    {
+      "feature": "rolling_mean_6h",
+      "importance": 0.0049
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0035
+    },
+    {
+      "feature": "rolling_mean_3h",
+      "importance": 0.0032
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0027
+    },
+    {
+      "feature": "traffic_lag_24",
+      "importance": 0.0025
+    },
+    {
+      "feature": "rolling_mean_24h",
+      "importance": 0.0025
+    },
+    {
+      "feature": "temp_celsius",
+      "importance": 0.002
+    },
+    {
+      "feature": "month_cos",
+      "importance": 0.001
+    },
+    {
+      "feature": "month",
+      "importance": 0.0007
+    },
+    {
+      "feature": "month_sin",
+      "importance": 0.0006
+    },
+    {
+      "feature": "clouds_all",
+      "importance": 0.0006
+    },
+    {
+      "feature": "is_peak_hour",
+      "importance": 0.0005
+    },
+    {
+      "feature": "day_cos",
+      "importance": 0.0005
+    },
+    {
+      "feature": "rain_1h",
+      "importance": 0.0002
+    },
+    {
+      "feature": "is_holiday",
+      "importance": 0.0
+    },
+    {
+      "feature": "snow_1h",
+      "importance": 0.0
+    }
+  ],
+  "feature_importance_xgb": [
+    {
+      "feature": "hour_cos",
+      "importance": 0.6022
+    },
+    {
+      "feature": "traffic_lag_1",
+      "importance": 0.1887
+    },
+    {
+      "feature": "hour",
+      "importance": 0.0639
+    },
+    {
+      "feature": "rolling_mean_3h",
+      "importance": 0.0637
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.0206
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 0.014
+    },
+    {
+      "feature": "rolling_mean_24h",
+      "importance": 0.0086
+    },
+    {
+      "feature": "traffic_lag_2",
+      "importance": 0.0071
+    },
+    {
+      "feature": "is_peak_hour",
+      "importance": 0.0058
+    },
+    {
+      "feature": "rolling_mean_6h",
+      "importance": 0.0048
+    },
+    {
+      "feature": "day_sin",
+      "importance": 0.0039
+    },
+    {
+      "feature": "day_cos",
+      "importance": 0.0038
+    },
+    {
+      "feature": "traffic_lag_24",
+      "importance": 0.0033
+    },
+    {
+      "feature": "month_cos",
+      "importance": 0.0031
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0015
+    },
+    {
+      "feature": "temp_celsius",
+      "importance": 0.0011
+    },
+    {
+      "feature": "month_sin",
+      "importance": 0.001
+    },
+    {
+      "feature": "month",
+      "importance": 0.0008
+    },
+    {
+      "feature": "clouds_all",
+      "importance": 0.0008
+    },
+    {
+      "feature": "rain_1h",
+      "importance": 0.0006
+    },
+    {
+      "feature": "snow_1h",
+      "importance": 0.0004
+    },
+    {
+      "feature": "is_holiday",
+      "importance": 0.0002
+    }
+  ],
+  "pred_vs_actual_samples": [
+    {
+      "timestamp": "2017-10-26 22:00",
+      "actual": 3218,
+      "predicted_linear": 3252.2,
+      "predicted_rf": 3151.7,
+      "predicted_xgb": 2830.7,
+      "hour": 22
+    },
+    {
+      "timestamp": "2017-10-26 23:00",
+      "actual": 1617,
+      "predicted_linear": 2325.6,
+      "predicted_rf": 1372.3,
+      "predicted_xgb": 1461.1,
+      "hour": 23
+    },
+    {
+      "timestamp": "2017-10-27 00:00",
+      "actual": 685,
+      "predicted_linear": 568.0,
+      "predicted_rf": 812.4,
+      "predicted_xgb": 759.9,
+      "hour": 0
+    },
+    {
+      "timestamp": "2017-10-27 01:00",
+      "actual": 435,
+      "predicted_linear": 423.2,
+      "predicted_rf": 415.7,
+      "predicted_xgb": 471.3,
+      "hour": 1
+    },
+    {
+      "timestamp": "2017-10-27 02:00",
+      "actual": 278,
+      "predicted_linear": 630.1,
+      "predicted_rf": 339.1,
+      "predicted_xgb": 343.7,
+      "hour": 2
+    },
+    {
+      "timestamp": "2017-10-27 03:00",
+      "actual": 377,
+      "predicted_linear": 703.2,
+      "predicted_rf": 361.2,
+      "predicted_xgb": 355.6,
+      "hour": 3
+    },
+    {
+      "timestamp": "2017-10-27 04:00",
+      "actual": 847,
+      "predicted_linear": 1132.6,
+      "predicted_rf": 805.7,
+      "predicted_xgb": 825.5,
+      "hour": 4
+    },
+    {
+      "timestamp": "2017-10-27 05:00",
+      "actual": 2805,
+      "predicted_linear": 1963.6,
+      "predicted_rf": 2690.0,
+      "predicted_xgb": 2770.0,
+      "hour": 5
+    },
+    {
+      "timestamp": "2017-10-27 06:00",
+      "actual": 5356,
+      "predicted_linear": 4213.0,
+      "predicted_rf": 5686.5,
+      "predicted_xgb": 5615.2,
+      "hour": 6
+    },
+    {
+      "timestamp": "2017-10-27 07:00",
+      "actual": 5582,
+      "predicted_linear": 6119.3,
+      "predicted_rf": 6327.6,
+      "predicted_xgb": 6269.3,
+      "hour": 7
+    },
+    {
+      "timestamp": "2017-10-27 08:00",
+      "actual": 5159,
+      "predicted_linear": 5276.3,
+      "predicted_rf": 5384.2,
+      "predicted_xgb": 5576.8,
+      "hour": 8
+    },
+    {
+      "timestamp": "2017-10-27 09:00",
+      "actual": 4444,
+      "predicted_linear": 4979.5,
+      "predicted_rf": 4834.0,
+      "predicted_xgb": 4972.9,
+      "hour": 9
+    },
+    {
+      "timestamp": "2017-10-27 10:00",
+      "actual": 4303,
+      "predicted_linear": 4450.5,
+      "predicted_rf": 4330.4,
+      "predicted_xgb": 4552.7,
+      "hour": 10
+    },
+    {
+      "timestamp": "2017-10-27 11:00",
+      "actual": 4705,
+      "predicted_linear": 4691.0,
+      "predicted_rf": 4602.0,
+      "predicted_xgb": 4649.8,
+      "hour": 11
+    },
+    {
+      "timestamp": "2017-10-27 12:00",
+      "actual": 5214,
+      "predicted_linear": 5188.2,
+      "predicted_rf": 4896.0,
+      "predicted_xgb": 5038.3,
+      "hour": 12
+    },
+    {
+      "timestamp": "2017-10-27 13:00",
+      "actual": 5092,
+      "predicted_linear": 5532.9,
+      "predicted_rf": 5143.3,
+      "predicted_xgb": 5276.7,
+      "hour": 13
+    },
+    {
+      "timestamp": "2017-10-27 14:00",
+      "actual": 5120,
+      "predicted_linear": 5176.6,
+      "predicted_rf": 5411.7,
+      "predicted_xgb": 5329.6,
+      "hour": 14
+    },
+    {
+      "timestamp": "2017-10-27 15:00",
+      "actual": 5644,
+      "predicted_linear": 5279.1,
+      "predicted_rf": 5641.1,
+      "predicted_xgb": 5524.7,
+      "hour": 15
+    },
+    {
+      "timestamp": "2017-10-27 16:00",
+      "actual": 6061,
+      "predicted_linear": 5727.9,
+      "predicted_rf": 6189.7,
+      "predicted_xgb": 6165.4,
+      "hour": 16
+    },
+    {
+      "timestamp": "2017-10-27 17:00",
+      "actual": 5292,
+      "predicted_linear": 5671.7,
+      "predicted_rf": 5641.6,
+      "predicted_xgb": 5734.5,
+      "hour": 17
+    },
+    {
+      "timestamp": "2017-10-27 18:00",
+      "actual": 4634,
+      "predicted_linear": 4382.7,
+      "predicted_rf": 4547.1,
+      "predicted_xgb": 4345.9,
+      "hour": 18
+    },
+    {
+      "timestamp": "2017-10-27 19:00",
+      "actual": 3498,
+      "predicted_linear": 3833.0,
+      "predicted_rf": 3786.2,
+      "predicted_xgb": 3537.3,
+      "hour": 19
+    },
+    {
+      "timestamp": "2017-10-27 20:00",
+      "actual": 2971,
+      "predicted_linear": 2724.1,
+      "predicted_rf": 2932.7,
+      "predicted_xgb": 3003.8,
+      "hour": 20
+    },
+    {
+      "timestamp": "2017-10-27 21:00",
+      "actual": 2905,
+      "predicted_linear": 2619.6,
+      "predicted_rf": 2931.1,
+      "predicted_xgb": 2849.1,
+      "hour": 21
+    },
+    {
+      "timestamp": "2017-10-27 22:00",
+      "actual": 2621,
+      "predicted_linear": 2605.1,
+      "predicted_rf": 2627.4,
+      "predicted_xgb": 2561.9,
+      "hour": 22
+    },
+    {
+      "timestamp": "2017-10-27 23:00",
+      "actual": 1892,
+      "predicted_linear": 2153.2,
+      "predicted_rf": 1862.6,
+      "predicted_xgb": 1857.3,
+      "hour": 23
+    },
+    {
+      "timestamp": "2017-10-28 00:00",
+      "actual": 1340,
+      "predicted_linear": 702.8,
+      "predicted_rf": 1218.9,
+      "predicted_xgb": 1222.5,
+      "hour": 0
+    },
+    {
+      "timestamp": "2017-10-28 01:00",
+      "actual": 796,
+      "predicted_linear": 532.7,
+      "predicted_rf": 850.2,
+      "predicted_xgb": 803.4,
+      "hour": 1
+    },
+    {
+      "timestamp": "2017-10-28 02:00",
+      "actual": 556,
+      "predicted_linear": 312.9,
+      "predicted_rf": 599.7,
+      "predicted_xgb": 605.5,
+      "hour": 2
+    },
+    {
+      "timestamp": "2017-10-28 03:00",
+      "actual": 376,
+      "predicted_linear": 462.5,
+      "predicted_rf": 389.8,
+      "predicted_xgb": 406.9,
+      "hour": 3
+    },
+    {
+      "timestamp": "2017-10-28 04:00",
+      "actual": 395,
+      "predicted_linear": 586.8,
+      "predicted_rf": 409.5,
+      "predicted_xgb": 419.9,
+      "hour": 4
+    },
+    {
+      "timestamp": "2017-10-28 05:00",
+      "actual": 774,
+      "predicted_linear": 1053.5,
+      "predicted_rf": 752.9,
+      "predicted_xgb": 809.4,
+      "hour": 5
+    },
+    {
+      "timestamp": "2017-10-28 06:00",
+      "actual": 1364,
+      "predicted_linear": 1857.5,
+      "predicted_rf": 1351.6,
+      "predicted_xgb": 1466.2,
+      "hour": 6
+    },
+    {
+      "timestamp": "2017-10-28 07:00",
+      "actual": 2090,
+      "predicted_linear": 2509.6,
+      "predicted_rf": 2085.7,
+      "predicted_xgb": 2018.5,
+      "hour": 7
+    },
+    {
+      "timestamp": "2017-10-28 08:00",
+      "actual": 2950,
+      "predicted_linear": 3143.8,
+      "predicted_rf": 3104.4,
+      "predicted_xgb": 2798.4,
+      "hour": 8
+    },
+    {
+      "timestamp": "2017-10-28 09:00",
+      "actual": 3657,
+      "predicted_linear": 3804.8,
+      "predicted_rf": 3637.0,
+      "predicted_xgb": 3600.5,
+      "hour": 9
+    },
+    {
+      "timestamp": "2017-10-28 10:00",
+      "actual": 4267,
+      "predicted_linear": 4250.8,
+      "predicted_rf": 4030.1,
+      "predicted_xgb": 4022.5,
+      "hour": 10
+    },
+    {
+      "timestamp": "2017-10-28 11:00",
+      "actual": 5033,
+      "predicted_linear": 4674.5,
+      "predicted_rf": 4609.5,
+      "predicted_xgb": 4483.9,
+      "hour": 11
+    },
+    {
+      "timestamp": "2017-10-28 12:00",
+      "actual": 5002,
+      "predicted_linear": 5251.5,
+      "predicted_rf": 5185.0,
+      "predicted_xgb": 5022.7,
+      "hour": 12
+    },
+    {
+      "timestamp": "2017-10-28 13:00",
+      "actual": 4685,
+      "predicted_linear": 4817.9,
+      "predicted_rf": 4971.2,
+      "predicted_xgb": 4817.9,
+      "hour": 13
+    },
+    {
+      "timestamp": "2017-10-28 14:00",
+      "actual": 5031,
+      "predicted_linear": 4474.7,
+      "predicted_rf": 4700.2,
+      "predicted_xgb": 4680.7,
+      "hour": 14
+    },
+    {
+      "timestamp": "2017-10-28 15:00",
+      "actual": 5010,
+      "predicted_linear": 4910.5,
+      "predicted_rf": 4749.8,
+      "predicted_xgb": 4919.9,
+      "hour": 15
+    },
+    {
+      "timestamp": "2017-10-28 16:00",
+      "actual": 5234,
+      "predicted_linear": 4573.3,
+      "predicted_rf": 5019.7,
+      "predicted_xgb": 4952.6,
+      "hour": 16
+    },
+    {
+      "timestamp": "2017-10-28 17:00",
+      "actual": 4906,
+      "predicted_linear": 4603.3,
+      "predicted_rf": 4879.4,
+      "predicted_xgb": 5053.4,
+      "hour": 17
+    },
+    {
+      "timestamp": "2017-10-28 18:00",
+      "actual": 4634,
+      "predicted_linear": 3922.3,
+      "predicted_rf": 4422.8,
+      "predicted_xgb": 4425.5,
+      "hour": 18
+    },
+    {
+      "timestamp": "2017-10-28 19:00",
+      "actual": 3847,
+      "predicted_linear": 3568.7,
+      "predicted_rf": 3720.7,
+      "predicted_xgb": 3616.2,
+      "hour": 19
+    },
+    {
+      "timestamp": "2017-10-28 20:00",
+      "actual": 3337,
+      "predicted_linear": 2645.5,
+      "predicted_rf": 3220.8,
+      "predicted_xgb": 3249.9,
+      "hour": 20
+    },
+    {
+      "timestamp": "2017-10-28 21:00",
+      "actual": 4284,
+      "predicted_linear": 2358.1,
+      "predicted_rf": 3500.4,
+      "predicted_xgb": 3163.6,
+      "hour": 21
+    },
+    {
+      "timestamp": "2017-10-28 22:00",
+      "actual": 4461,
+      "predicted_linear": 3411.7,
+      "predicted_rf": 3615.8,
+      "predicted_xgb": 3343.1,
+      "hour": 22
+    },
+    {
+      "timestamp": "2017-10-28 23:00",
+      "actual": 2687,
+      "predicted_linear": 2961.5,
+      "predicted_rf": 2317.1,
+      "predicted_xgb": 2192.9,
+      "hour": 23
+    },
+    {
+      "timestamp": "2017-10-29 00:00",
+      "actual": 1622,
+      "predicted_linear": 586.7,
+      "predicted_rf": 1583.7,
+      "predicted_xgb": 1326.6,
+      "hour": 0
+    },
+    {
+      "timestamp": "2017-10-29 01:00",
+      "actual": 696,
+      "predicted_linear": 401.1,
+      "predicted_rf": 871.1,
+      "predicted_xgb": 872.1,
+      "hour": 1
+    },
+    {
+      "timestamp": "2017-10-29 02:00",
+      "actual": 446,
+      "predicted_linear": -59.0,
+      "predicted_rf": 461.9,
+      "predicted_xgb": 547.3,
+      "hour": 2
+    },
+    {
+      "timestamp": "2017-10-29 03:00",
+      "actual": 434,
+      "predicted_linear": 219.1,
+      "predicted_rf": 376.0,
+      "predicted_xgb": 343.8,
+      "hour": 3
+    },
+    {
+      "timestamp": "2017-10-29 04:00",
+      "actual": 354,
+      "predicted_linear": 477.1,
+      "predicted_rf": 374.1,
+      "predicted_xgb": 401.2,
+      "hour": 4
+    },
+    {
+      "timestamp": "2017-10-29 05:00",
+      "actual": 478,
+      "predicted_linear": 682.9,
+      "predicted_rf": 598.5,
+      "predicted_xgb": 644.2,
+      "hour": 5
+    },
+    {
+      "timestamp": "2017-10-29 06:00",
+      "actual": 802,
+      "predicted_linear": 1148.8,
+      "predicted_rf": 819.3,
+      "predicted_xgb": 882.6,
+      "hour": 6
+    },
+    {
+      "timestamp": "2017-10-29 07:00",
+      "actual": 1060,
+      "predicted_linear": 1711.6,
+      "predicted_rf": 1202.1,
+      "predicted_xgb": 1291.5,
+      "hour": 7
+    },
+    {
+      "timestamp": "2017-10-29 08:00",
+      "actual": 1840,
+      "predicted_linear": 2099.4,
+      "predicted_rf": 1686.1,
+      "predicted_xgb": 1726.9,
+      "hour": 8
+    },
+    {
+      "timestamp": "2017-10-29 09:00",
+      "actual": 2468,
+      "predicted_linear": 3029.3,
+      "predicted_rf": 2616.5,
+      "predicted_xgb": 2715.7,
+      "hour": 9
+    },
+    {
+      "timestamp": "2017-10-29 10:00",
+      "actual": 3120,
+      "predicted_linear": 3482.5,
+      "predicted_rf": 3313.9,
+      "predicted_xgb": 3198.0,
+      "hour": 10
+    },
+    {
+      "timestamp": "2017-10-29 11:00",
+      "actual": 3533,
+      "predicted_linear": 4032.5,
+      "predicted_rf": 3572.8,
+      "predicted_xgb": 3670.3,
+      "hour": 11
+    },
+    {
+      "timestamp": "2017-10-29 12:00",
+      "actual": 4073,
+      "predicted_linear": 4190.7,
+      "predicted_rf": 3913.0,
+      "predicted_xgb": 4030.1,
+      "hour": 12
+    },
+    {
+      "timestamp": "2017-10-29 13:00",
+      "actual": 4264,
+      "predicted_linear": 4526.5,
+      "predicted_rf": 4328.7,
+      "predicted_xgb": 4292.4,
+      "hour": 13
+    },
+    {
+      "timestamp": "2017-10-29 14:00",
+      "actual": 4373,
+      "predicted_linear": 4417.6,
+      "predicted_rf": 4368.2,
+      "predicted_xgb": 4343.7,
+      "hour": 14
+    },
+    {
+      "timestamp": "2017-10-29 15:00",
+      "actual": 4514,
+      "predicted_linear": 4342.1,
+      "predicted_rf": 4387.2,
+      "predicted_xgb": 4441.1,
+      "hour": 15
+    },
+    {
+      "timestamp": "2017-10-29 16:00",
+      "actual": 4499,
+      "predicted_linear": 4301.6,
+      "predicted_rf": 4459.7,
+      "predicted_xgb": 4487.5,
+      "hour": 16
+    },
+    {
+      "timestamp": "2017-10-29 17:00",
+      "actual": 4492,
+      "predicted_linear": 4024.7,
+      "predicted_rf": 4318.2,
+      "predicted_xgb": 4267.0,
+      "hour": 17
+    },
+    {
+      "timestamp": "2017-10-29 18:00",
+      "actual": 3973,
+      "predicted_linear": 3800.7,
+      "predicted_rf": 4050.7,
+      "predicted_xgb": 4045.5,
+      "hour": 18
+    },
+    {
+      "timestamp": "2017-10-29 19:00",
+      "actual": 3409,
+      "predicted_linear": 3011.1,
+      "predicted_rf": 3385.0,
+      "predicted_xgb": 3264.7,
+      "hour": 19
+    },
+    {
+      "timestamp": "2017-10-29 20:00",
+      "actual": 2653,
+      "predicted_linear": 2498.0,
+      "predicted_rf": 2843.6,
+      "predicted_xgb": 2816.0,
+      "hour": 20
+    },
+    {
+      "timestamp": "2017-10-29 21:00",
+      "actual": 2077,
+      "predicted_linear": 1871.3,
+      "predicted_rf": 2173.0,
+      "predicted_xgb": 2258.2,
+      "hour": 21
+    },
+    {
+      "timestamp": "2017-10-29 22:00",
+      "actual": 1661,
+      "predicted_linear": 1536.2,
+      "predicted_rf": 1650.2,
+      "predicted_xgb": 1524.0,
+      "hour": 22
+    },
+    {
+      "timestamp": "2017-10-29 23:00",
+      "actual": 2100,
+      "predicted_linear": 1148.2,
+      "predicted_rf": 1314.9,
+      "predicted_xgb": 1143.6,
+      "hour": 23
+    },
+    {
+      "timestamp": "2017-10-30 00:00",
+      "actual": 563,
+      "predicted_linear": 1776.2,
+      "predicted_rf": 788.7,
+      "predicted_xgb": 861.4,
+      "hour": 0
+    },
+    {
+      "timestamp": "2017-10-30 01:00",
+      "actual": 375,
+      "predicted_linear": -54.1,
+      "predicted_rf": 352.3,
+      "predicted_xgb": 387.9,
+      "hour": 1
+    },
+    {
+      "timestamp": "2017-10-30 02:00",
+      "actual": 293,
+      "predicted_linear": 641.2,
+      "predicted_rf": 286.5,
+      "predicted_xgb": 305.5,
+      "hour": 2
+    },
+    {
+      "timestamp": "2017-10-30 03:00",
+      "actual": 326,
+      "predicted_linear": 680.1,
+      "predicted_rf": 346.2,
+      "predicted_xgb": 342.9,
+      "hour": 3
+    },
+    {
+      "timestamp": "2017-10-30 04:00",
+      "actual": 813,
+      "predicted_linear": 926.7,
+      "predicted_rf": 831.2,
+      "predicted_xgb": 815.0,
+      "hour": 4
+    },
+    {
+      "timestamp": "2017-10-30 05:00",
+      "actual": 2822,
+      "predicted_linear": 1630.3,
+      "predicted_rf": 2691.4,
+      "predicted_xgb": 2653.4,
+      "hour": 5
+    },
+    {
+      "timestamp": "2017-10-30 06:00",
+      "actual": 5869,
+      "predicted_linear": 3719.3,
+      "predicted_rf": 5718.8,
+      "predicted_xgb": 5706.3,
+      "hour": 6
+    },
+    {
+      "timestamp": "2017-10-30 07:00",
+      "actual": 6221,
+      "predicted_linear": 6101.0,
+      "predicted_rf": 6496.9,
+      "predicted_xgb": 6427.8,
+      "hour": 7
+    },
+    {
+      "timestamp": "2017-10-30 08:00",
+      "actual": 5825,
+      "predicted_linear": 5270.3,
+      "predicted_rf": 5848.5,
+      "predicted_xgb": 5738.1,
+      "hour": 8
+    },
+    {
+      "timestamp": "2017-10-30 09:00",
+      "actual": 5138,
+      "predicted_linear": 5050.8,
+      "predicted_rf": 4882.3,
+      "predicted_xgb": 5045.6,
+      "hour": 9
+    },
+    {
+      "timestamp": "2017-10-30 10:00",
+      "actual": 4482,
+      "predicted_linear": 4666.0,
+      "predicted_rf": 4437.2,
+      "predicted_xgb": 4355.0,
+      "hour": 10
+    },
+    {
+      "timestamp": "2017-10-30 11:00",
+      "actual": 4569,
+      "predicted_linear": 4376.0,
+      "predicted_rf": 4668.1,
+      "predicted_xgb": 4673.7,
+      "hour": 11
+    },
+    {
+      "timestamp": "2017-10-30 12:00",
+      "actual": 4911,
+      "predicted_linear": 4825.0,
+      "predicted_rf": 4788.4,
+      "predicted_xgb": 4763.2,
+      "hour": 12
+    },
+    {
+      "timestamp": "2017-10-30 13:00",
+      "actual": 4899,
+      "predicted_linear": 5148.5,
+      "predicted_rf": 4872.7,
+      "predicted_xgb": 4926.4,
+      "hour": 13
+    },
+    {
+      "timestamp": "2017-10-30 14:00",
+      "actual": 5055,
+      "predicted_linear": 4976.8,
+      "predicted_rf": 5206.2,
+      "predicted_xgb": 5204.1,
+      "hour": 14
+    },
+    {
+      "timestamp": "2017-10-30 15:00",
+      "actual": 5698,
+      "predicted_linear": 5118.2,
+      "predicted_rf": 5633.4,
+      "predicted_xgb": 5563.3,
+      "hour": 15
+    },
+    {
+      "timestamp": "2017-10-30 16:00",
+      "actual": 6601,
+      "predicted_linear": 5592.3,
+      "predicted_rf": 6341.1,
+      "predicted_xgb": 6286.9,
+      "hour": 16
+    },
+    {
+      "timestamp": "2017-10-30 17:00",
+      "actual": 6258,
+      "predicted_linear": 6033.5,
+      "predicted_rf": 6107.2,
+      "predicted_xgb": 6049.0,
+      "hour": 17
+    },
+    {
+      "timestamp": "2017-10-30 18:00",
+      "actual": 4381,
+      "predicted_linear": 5024.1,
+      "predicted_rf": 4461.9,
+      "predicted_xgb": 4433.5,
+      "hour": 18
+    },
+    {
+      "timestamp": "2017-10-30 19:00",
+      "actual": 2970,
+      "predicted_linear": 3065.7,
+      "predicted_rf": 3117.0,
+      "predicted_xgb": 3053.2,
+      "hour": 19
+    },
+    {
+      "timestamp": "2017-10-30 20:00",
+      "actual": 2491,
+      "predicted_linear": 2297.8,
+      "predicted_rf": 2544.7,
+      "predicted_xgb": 2486.5,
+      "hour": 20
+    },
+    {
+      "timestamp": "2017-10-30 21:00",
+      "actual": 2174,
+      "predicted_linear": 2204.0,
+      "predicted_rf": 2239.3,
+      "predicted_xgb": 2172.2,
+      "hour": 21
+    },
+    {
+      "timestamp": "2017-10-30 22:00",
+      "actual": 1514,
+      "predicted_linear": 1915.1,
+      "predicted_rf": 1518.6,
+      "predicted_xgb": 1559.9,
+      "hour": 22
+    },
+    {
+      "timestamp": "2017-10-30 23:00",
+      "actual": 998,
+      "predicted_linear": 1397.6,
+      "predicted_rf": 975.8,
+      "predicted_xgb": 999.3,
+      "hour": 23
+    },
+    {
+      "timestamp": "2017-10-31 00:00",
+      "actual": 544,
+      "predicted_linear": 694.6,
+      "predicted_rf": 558.7,
+      "predicted_xgb": 549.7,
+      "hour": 0
+    },
+    {
+      "timestamp": "2017-10-31 01:00",
+      "actual": 337,
+      "predicted_linear": 502.9,
+      "predicted_rf": 333.8,
+      "predicted_xgb": 335.4,
+      "hour": 1
+    },
+    {
+      "timestamp": "2017-10-31 02:00",
+      "actual": 219,
+      "predicted_linear": 585.2,
+      "predicted_rf": 254.4,
+      "predicted_xgb": 299.8,
+      "hour": 2
+    },
+    {
+      "timestamp": "2017-10-31 03:00",
+      "actual": 349,
+      "predicted_linear": 693.6,
+      "predicted_rf": 337.5,
+      "predicted_xgb": 309.6,
+      "hour": 3
+    },
+    {
+      "timestamp": "2017-10-31 04:00",
+      "actual": 872,
+      "predicted_linear": 1104.5,
+      "predicted_rf": 816.5,
+      "predicted_xgb": 842.9,
+      "hour": 4
+    },
+    {
+      "timestamp": "2017-10-31 05:00",
+      "actual": 2924,
+      "predicted_linear": 1940.2,
+      "predicted_rf": 2752.2,
+      "predicted_xgb": 2834.5,
+      "hour": 5
+    },
+    {
+      "timestamp": "2017-10-31 06:00",
+      "actual": 5968,
+      "predicted_linear": 4249.1,
+      "predicted_rf": 5872.7,
+      "predicted_xgb": 5782.1,
+      "hour": 6
+    },
+    {
+      "timestamp": "2017-10-31 07:00",
+      "actual": 6541,
+      "predicted_linear": 6598.9,
+      "predicted_rf": 6562.6,
+      "predicted_xgb": 6550.7,
+      "hour": 7
+    },
+    {
+      "timestamp": "2017-10-31 08:00",
+      "actual": 5890,
+      "predicted_linear": 5887.9,
+      "predicted_rf": 5944.4,
+      "predicted_xgb": 5971.3,
+      "hour": 8
+    },
+    {
+      "timestamp": "2017-10-31 09:00",
+      "actual": 5605,
+      "predicted_linear": 5171.4,
+      "predicted_rf": 5301.5,
+      "predicted_xgb": 5172.4,
+      "hour": 9
+    },
+    {
+      "timestamp": "2017-10-31 10:00",
+      "actual": 4572,
+      "predicted_linear": 5230.0,
+      "predicted_rf": 4566.6,
+      "predicted_xgb": 4751.1,
+      "hour": 10
+    },
+    {
+      "timestamp": "2017-10-31 11:00",
+      "actual": 4739,
+      "predicted_linear": 4294.7,
+      "predicted_rf": 4805.2,
+      "predicted_xgb": 4775.3,
+      "hour": 11
+    },
+    {
+      "timestamp": "2017-10-31 12:00",
+      "actual": 4989,
+      "predicted_linear": 5026.2,
+      "predicted_rf": 4953.9,
+      "predicted_xgb": 4952.2,
+      "hour": 12
+    },
+    {
+      "timestamp": "2017-10-31 13:00",
+      "actual": 4910,
+      "predicted_linear": 5166.9,
+      "predicted_rf": 4960.3,
+      "predicted_xgb": 5015.2,
+      "hour": 13
+    },
+    {
+      "timestamp": "2017-10-31 14:00",
+      "actual": 5201,
+      "predicted_linear": 4991.2,
+      "predicted_rf": 5211.9,
+      "predicted_xgb": 5256.6,
+      "hour": 14
+    },
+    {
+      "timestamp": "2017-10-31 15:00",
+      "actual": 5888,
+      "predicted_linear": 5339.1,
+      "predicted_rf": 5754.8,
+      "predicted_xgb": 5769.6,
+      "hour": 15
+    },
+    {
+      "timestamp": "2017-10-31 16:00",
+      "actual": 6985,
+      "predicted_linear": 5875.6,
+      "predicted_rf": 6626.1,
+      "predicted_xgb": 6613.0,
+      "hour": 16
+    },
+    {
+      "timestamp": "2017-10-31 17:00",
+      "actual": 6035,
+      "predicted_linear": 6455.5,
+      "predicted_rf": 6463.2,
+      "predicted_xgb": 6413.2,
+      "hour": 17
+    },
+    {
+      "timestamp": "2017-10-31 18:00",
+      "actual": 3941,
+      "predicted_linear": 4615.8,
+      "predicted_rf": 4596.1,
+      "predicted_xgb": 4517.5,
+      "hour": 18
+    },
+    {
+      "timestamp": "2017-10-31 19:00",
+      "actual": 2937,
+      "predicted_linear": 2707.3,
+      "predicted_rf": 2972.8,
+      "predicted_xgb": 3098.7,
+      "hour": 19
+    },
+    {
+      "timestamp": "2017-10-31 20:00",
+      "actual": 2925,
+      "predicted_linear": 2443.8,
+      "predicted_rf": 2611.7,
+      "predicted_xgb": 2596.9,
+      "hour": 20
+    },
+    {
+      "timestamp": "2017-10-31 21:00",
+      "actual": 3747,
+      "predicted_linear": 2640.7,
+      "predicted_rf": 2670.4,
+      "predicted_xgb": 2632.4,
+      "hour": 21
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "sumo_environment": {
+    "is_installed": false,
+    "sumo_home": null,
+    "sumo_binary": null,
+    "network_valid": true,
+    "network_validation": {
+      "is_valid": true,
+      "net_file": "C:\\Users\\ashwi\\Downloads\\Traffic_Flow_Optimization\\simulation\\networks\\intersection.net.xml",
+      "edge_count": 8,
+      "junction_count": 5,
+      "tl_logic_count": 1,
+      "phase_count": 8,
+      "connection_count": 16,
+      "issues": []
+    },
+    "instructions": "Eclipse SUMO Installation Guide (Windows):\n1. Download Eclipse SUMO installer (v1.18+ or latest) from https://eclipse.dev/sumo/\n2. Run the installer and choose standard installation directory (e.g. C:\\Program Files\\Eclipse\\Sumo)\n3. Set system environment variable SUMO_HOME = C:\\Program Files\\Eclipse\\Sumo\n4. Add %SUMO_HOME%\\bin to your system PATH variable.\n5. Restart your terminal/command prompt and verify with: sumo --version"
+  },
+  "sumo_executed": false,
+  "sumo_execution_note": "Eclipse SUMO binary not detected on host.",
+  "simulation_parameters": {
+    "duration_seconds": 3600,
+    "cycle_length_seconds": 120,
+    "total_demand_vph": 1820.0,
+    "demand_breakdown_vph": [
+      850.0,
+      260.0,
+      520.0,
+      190.0
+    ]
+  },
+  "baseline_scenario": {
+    "scenario": "Scenario A: Baseline Fixed-Time",
+    "sumo_executed": false,
+    "engine": "Analytical Queuing Benchmark (SUMO Not Installed / Not Executed)",
+    "duration_seconds": 3600,
+    "green_splits": [
+      26,
+      26,
+      26,
+      26
+    ],
+    "total_vehicles_served": 1218,
+    "total_vehicles_arrived": 1820,
+    "avg_waiting_time_sec": 709.43,
+    "avg_queue_length_veh": 150.57,
+    "total_vehicle_stops": 1426,
+    "timeline_progression": [
+      {
+        "time_minute": 5,
+        "current_queue_total": 60.3,
+        "throughput_cumulative": 91,
+        "avg_delay_so_far": 86.8
+      },
+      {
+        "time_minute": 10,
+        "current_queue_total": 110.6,
+        "throughput_cumulative": 193,
+        "avg_delay_so_far": 146.7
+      },
+      {
+        "time_minute": 15,
+        "current_queue_total": 158.6,
+        "throughput_cumulative": 296,
+        "avg_delay_so_far": 198.4
+      },
+      {
+        "time_minute": 20,
+        "current_queue_total": 208.9,
+        "throughput_cumulative": 398,
+        "avg_delay_so_far": 258.9
+      },
+      {
+        "time_minute": 25,
+        "current_queue_total": 256.9,
+        "throughput_cumulative": 501,
+        "avg_delay_so_far": 310.9
+      },
+      {
+        "time_minute": 30,
+        "current_queue_total": 307.3,
+        "throughput_cumulative": 603,
+        "avg_delay_so_far": 371.4
+      },
+      {
+        "time_minute": 35,
+        "current_queue_total": 355.3,
+        "throughput_cumulative": 706,
+        "avg_delay_so_far": 423.5
+      },
+      {
+        "time_minute": 40,
+        "current_queue_total": 405.6,
+        "throughput_cumulative": 808,
+        "avg_delay_so_far": 484.1
+      },
+      {
+        "time_minute": 45,
+        "current_queue_total": 453.6,
+        "throughput_cumulative": 911,
+        "avg_delay_so_far": 536.2
+      },
+      {
+        "time_minute": 50,
+        "current_queue_total": 503.9,
+        "throughput_cumulative": 1013,
+        "avg_delay_so_far": 596.7
+      },
+      {
+        "time_minute": 55,
+        "current_queue_total": 551.9,
+        "throughput_cumulative": 1116,
+        "avg_delay_so_far": 648.9
+      },
+      {
+        "time_minute": 60,
+        "current_queue_total": 602.3,
+        "throughput_cumulative": 1218,
+        "avg_delay_so_far": 709.4
+      }
+    ]
+  },
+  "optimized_scenario": {
+    "scenario": "Scenario B: GA Optimized",
+    "sumo_executed": false,
+    "engine": "Analytical Queuing Benchmark (SUMO Not Installed / Not Executed)",
+    "duration_seconds": 3600,
+    "green_splits": [
+      59,
+      18,
+      14,
+      13
+    ],
+    "total_vehicles_served": 1493,
+    "total_vehicles_arrived": 1820,
+    "avg_waiting_time_sec": 356.19,
+    "avg_queue_length_veh": 81.86,
+    "total_vehicle_stops": 1282,
+    "timeline_progression": [
+      {
+        "time_minute": 5,
+        "current_queue_total": 40.1,
+        "throughput_cumulative": 112,
+        "avg_delay_so_far": 58.3
+      },
+      {
+        "time_minute": 10,
+        "current_queue_total": 69.1,
+        "throughput_cumulative": 234,
+        "avg_delay_so_far": 85.3
+      },
+      {
+        "time_minute": 15,
+        "current_queue_total": 91.8,
+        "throughput_cumulative": 363,
+        "avg_delay_so_far": 112.1
+      },
+      {
+        "time_minute": 20,
+        "current_queue_total": 120.8,
+        "throughput_cumulative": 486,
+        "avg_delay_so_far": 139.0
+      },
+      {
+        "time_minute": 25,
+        "current_queue_total": 143.4,
+        "throughput_cumulative": 615,
+        "avg_delay_so_far": 166.5
+      },
+      {
+        "time_minute": 30,
+        "current_queue_total": 172.4,
+        "throughput_cumulative": 738,
+        "avg_delay_so_far": 193.2
+      },
+      {
+        "time_minute": 35,
+        "current_queue_total": 195.1,
+        "throughput_cumulative": 867,
+        "avg_delay_so_far": 220.8
+      },
+      {
+        "time_minute": 40,
+        "current_queue_total": 224.1,
+        "throughput_cumulative": 989,
+        "avg_delay_so_far": 247.5
+      },
+      {
+        "time_minute": 45,
+        "current_queue_total": 246.8,
+        "throughput_cumulative": 1118,
+        "avg_delay_so_far": 275.2
+      },
+      {
+        "time_minute": 50,
+        "current_queue_total": 275.8,
+        "throughput_cumulative": 1241,
+        "avg_delay_so_far": 301.8
+      },
+      {
+        "time_minute": 55,
+        "current_queue_total": 298.4,
+        "throughput_cumulative": 1370,
+        "avg_delay_so_far": 329.6
+      },
+      {
+        "time_minute": 60,
+        "current_queue_total": 327.4,
+        "throughput_cumulative": 1493,
+        "avg_delay_so_far": 356.2
+      }
+    ]
+  },
+  "percentage_improvements": {
+    "waiting_time_reduction_percent": 49.79,
+    "queue_length_reduction_percent": 45.63,
+    "stops_reduction_percent": 10.1,
+    "throughput_increase_percent": 22.58
+  },
+  "comparison_metrics_table": [
+    {
+      "metric_name": "Average Waiting Time (s/veh)",
+      "baseline_value": 709.43,
+      "optimized_value": 356.19,
+      "improvement_percent": "49.79%",
+      "unit": "seconds",
+      "direction": "lower_is_better"
+    },
+    {
+      "metric_name": "Average Queue Length",
+      "baseline_value": 150.57,
+      "optimized_value": 81.86,
+      "improvement_percent": "45.63%",
+      "unit": "vehicles",
+      "direction": "lower_is_better"
+    },
+    {
+      "metric_name": "Total Vehicle Stops",
+      "baseline_value": 1426,
+      "optimized_value": 1282,
+      "improvement_percent": "10.1%",
+      "unit": "stops",
+      "direction": "lower_is_better"
+    },
+    {
+      "metric_name": "Total Vehicles Served (Throughput)",
+      "baseline_value": 1218,
+      "optimized_value": 1493,
+      "improvement_percent": "22.58%",
+      "unit": "vehicles/hour",
+      "direction": "higher_is_better"
+    }
+  ]
+}
